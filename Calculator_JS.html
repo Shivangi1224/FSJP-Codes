@@ -1,0 +1,67 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Simple Calculator</title>
+        <style>
+            /* body{
+                background-color: lightyellow;
+                text-align: center;
+            }
+            .box{
+                width: 300px;
+                padding: 20px;
+                border: 2px solid black;
+                background: white;
+                align-self: auto;
+            }
+            .operator{
+                padding: 15px 15px;
+                font-size: 18px;
+            } */
+        </style>
+        <body>
+            <h1>CALCULATOR</h1>
+            <div id="box"> 
+                Number 1: <input type="text" placeholder="Number 1" id="num1"><br><br>
+                Numebr 2: <input type="text" placeholder="Number 2" id="num2"><br><br>
+                <button onclick="calculateAdd()" class="operator">+</button>
+                <button onclick="calculateSub()" class="operator">-</button>
+                <button onclick="calculateMul()" class="operator">*</button>
+                <button onclick="calculateDiv()" class="operator">\</button> <br>
+            </div> <br>
+
+            Answer = <input type="text" id="answer" readonly>
+        </body>
+        <script>
+            let answer = 0;
+
+            function calculateAdd(){
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+                answer = a + b;
+                document.getElementById("answer").value = answer;
+            }
+            function calculateSub(){
+                let a = Number(document.getElementById("num1").value);
+                let b = Number(document.getElementById("num2").value);
+                answer = a - b;
+                document.getElementById("answer").value = answer;
+            }
+            function calculateMul(){
+                let a = Number(document.getElementById("num1").value);
+                let b = Number(document.getElementById("num2").value);
+                answer = a * b;
+                document.getElementById("answer").value = answer;
+            }
+            function calculateDiv(){
+                let a = Number(document.getElementById("num1").value);
+                let b = Number(document.getElementById("num2").value);
+                if(b === 0){
+                    alert("Cannot divide by 0!");
+                }
+                answer = a / b;
+                document.getElementById("answer").value = answer;
+            }
+        </script>
+    </head>
+</html>

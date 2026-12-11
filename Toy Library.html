@@ -1,0 +1,85 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title> Toy Library </title>
+        <style>
+            body{
+                font-size: large;
+            }
+            #generate{
+                background-color: green;
+                color: white;
+            }
+            table{
+                border-collapse: collapse;
+            } 
+            th, td{
+                border: 1px solid black;
+                padding: 6px 14px; /* first is for top/bottom second is for left/right */
+            }
+            th{
+                background-color: lightpink;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> TOY LIBRARY </h1>
+        <form>
+            Toy's Available ; 
+            <select id="toynames">
+                <option>Teddy bear</option>
+                <option>Lego Set</option>
+                <option>Doll</option>
+                <option>Doll house</option>
+                <option>Remote control car</option>
+                <option>Blocks</option>
+                <option>15 Puzzle</option>
+                <option>Kitchen Set</option>
+            </select> <br><br>
+            Quantity: (How many?) <input type="number" id="quantity"> <br><br>
+            Rent in Rs.: (At what cost per toy) <input type="number" id="rent"> <br><br>
+
+            <input type="button" value="GENERATE" onclick="GENERATEFunc()" id="generate"> <br>
+        </form>
+        <h2>Bill: </h2>
+        <table id="bill">
+            <tr>
+                <th>Sr No</th>
+                <th>Toy name</th>
+                <th>Quantity</th>
+                <th>Rent</th>
+                <th>Total</th>
+            </tr>
+        </table>
+        <h3 id="totalbill"></h3>
+        <script>
+            let srno = 0;
+            let grandTotal = 0;
+            function GENERATEFunc(){
+                let toy = document.getElementById("toynames").value;
+                let quantity = document.getElementById("quantity").value;
+                let rent = document.getElementById("rent").value;
+
+                if(isNaN(quantity) || isNaN(rent)){
+                    alert("Please enter quantity and rent");
+                    return;
+                }
+
+                let total = quantity * rent;
+                srno = srno + 1;
+                grandTotal = grandTotal + total;
+
+                // add one new row to the table!!
+                let billTable = document.getElementById("bill");
+                let row = billTable.insertRow(-1); // to insert row at end of the table
+                row.insertCell(0).innerHTML = srno;
+                row.insertCell(1).innerHTML = toy;
+                row.insertCell(2).innerHTML = quantity;
+                row.insertCell(3).innerHTML = rent;
+                row.insertCell(4).innerHTML = total;
+
+                document.getElementById("totalbill").innerHTML = "Total bill = Rs." + grandTotal;
+            }
+        </script>
+    </body>
+</html>

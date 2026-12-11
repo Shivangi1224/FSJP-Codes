@@ -1,0 +1,39 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Background change</title>
+        <style>
+            body{
+                background-color: beige;
+                text-align: center;
+                display: grid;
+                place-content: center;
+                min-height: 100vh;                
+            }
+            form{
+                border: 1px solid blue;
+                width: 600px;
+                padding: 30px 30px;
+                background-color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <form>
+            <h2>Select any radio button and change the colour of background</h2>
+            <input type="radio" name="bg" value="yellow" onclick="changeBG(this.value)"> Yellow <br>
+            <input type="radio" name="bg" value="blue" onclick="changeBG(this.value)"> Blue <br>
+            <input type="radio" name="bg" value="violet" onclick="changeBG(this.value)"> Violet <br>
+            <input type="radio" name="bg" value="red" onclick="changeBG(this.value)"> Red <br>
+            <input type="radio" name="bg" value="lightblue" onclick="changeBG(this.value)"> Lightblue <br>
+            <input type="radio" name="bg" value="lightcoral" onclick="changeBG(this.value)"> Lightcoral <br>
+            <input type="radio" name="bg" value="beige" onclick="changeBG(this.value)"> Back to original <br>
+        </form>
+        <script>
+            function changeBG(color){
+                document.bgColor = color;
+                document.body.style.backgroundColor = color;
+            }
+        </script>
+    </body>
+</html>

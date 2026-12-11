@@ -1,0 +1,55 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Background color and text color change</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: whitesmoke;
+            color: darkblue;
+            margin: 0;
+            padding: 24px;
+        }
+
+        form {
+            width: 450px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border: 2px solid darkblue;
+        }
+    </style>
+</head>
+<body>
+    <H1> To change text color or background color: </H1>
+    <form onsubmit="return colorChange()">
+        For Background colour: <br><br>
+        <select id="background_color">
+            <option value="red">RED</option>
+            <option value="blue">BLUE</option>
+            <option value="orange">ORANGE</option>
+            <option value="yellow">YELLOW</option>
+        </select> <br><br><br><br>
+        For Text Colour: <br>
+        <h2 id="textchange">This text will be changed</h2>
+        <select id="text_color">
+            <option value="blue" value="">BLUE</option>
+            <option value="red" value="">RED</option>
+            <option value="green" value="">GREEN</option>
+            <option value="purple" value="">PURPLE</option>
+        </select> <br><br>
+
+        <input type="submit" value="Change Color">
+    </form>
+    <script>
+        function colorChange(){
+            let bg = document.getElementById("background_color").value;
+            let text = document.getElementById("text_color").value;
+
+            document.body.style.backgroundColor = bg;
+            document.getElementById("textchange").style.color = text;
+            return false;
+        }
+    </script>
+</body>
+</html>

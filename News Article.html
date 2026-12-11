@@ -1,0 +1,64 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>News Article</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: whitesmoke;
+            color: darkred;
+            margin: 0;
+            padding: 24px;
+        }
+
+        form {
+            width: 450px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border: 2px solid darkred;
+        }
+
+        h1{
+            background-color: darkred;
+            color: white;
+            text-align: center;
+            height: 50px;
+            padding: 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <H1>Rose News Network</H1>
+    <form onsubmit="articleSubmitted()" onreset="resetMesage()">
+        Author: <br>
+        <input type="text" id="author"> <br>
+        Title: <br>
+        <input type="text" id="title"> <br>
+        Article: <br>
+        <textarea cols="60" rows="10" id="article"></textarea><br>
+        <input type="submit" value="SUBMIT">
+        <input type="reset" value="RESET">
+    </form>
+
+    <script>
+        function articleSubmitted(){
+            let author = document.getElementById("author").value;
+            let title = document.getElementById("title").value;
+            let article = document.getElementById("article").value;
+
+            if(author == "" || title == "" || article == ""){
+                alert("Please enter everything.");
+                return false;
+            }
+
+            alert("Article Submitted Successfully! \n Author: " + author + " \n Title: " + title);
+        }
+
+        function resetMesage(){
+            alert("Reset form!");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Student details and percentage</title>
+		<style>
+			body {
+				background-color: beige;
+				font-size: 20px;
+			}
+			form{
+				margin: auto;
+				width: 500px;
+				border: 10px solid gray;
+			}
+		</style>
+	</head>
+	<body>
+		<form>
+			<h2>Student Details: </h2> <br>
+			First name: 
+			<input type="text" id="fname" placeholder="Ex. Priya"> <br><br>
+			Last name: 
+			<input type="text" id="lname" placeholder="Ex. Sharma"> <br><br>
+			Email Id: 
+			<input type="email" id="email" placeholder="priyash123@gmail.com"> <br><br>
+			Contact number:
+			<input type="tel" minlength="10" maxlength="10" placeholder="Ex. 2391881012" id="contact"><br><br>
+			Marks of 3 subjects: <br>
+			Marks in Subject 1: <input type="number" id="sub1" required> <br>
+			Marks in Subject 2: <input type="number" id="sub2" required> <br>
+			Marks in Subject 3: <input type="number" id="sub3" required> <br><br>
+			<input type="button" value="Calculate Percentage" onclick="percentage()">
+		</form>
+		<p id="result"></p>
+		<script>
+			function percentage(){
+				let marks1 = Number(document.getElementById("sub1").value);
+				let marks2 = Number(document.getElementById("sub2").value);
+				//let marks3 = Number(document.getElementById("sub3")); // if .value is not written we get the entire html tag 
+				let marks3 = Number(document.getElementById("sub3").value);
+
+				let percentage = (marks1 + marks2 + marks3)/3;
+
+				let fname = document.getElementById("fname").value;
+				let lname = document.getElementById("lname").value;
+				let contact = document.getElementById("contact").value;
+				let email = document.getElementById("email").value;
+
+				let statement = fname + " " + lname + " got " + percentage.toFixed(2) + "%";
+
+				document.getElementById("result").innerHTML = statement;
+			}
+		</script>
+	</body>
+</html>

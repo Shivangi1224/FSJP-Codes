@@ -1,0 +1,63 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title> Feedback Form </title>
+		<style>
+			body{
+				background-color: beige;
+				font-size: 20px;
+				text-align: centre;
+			}
+			form{
+				margin: auto;	
+				border: 10px solid gray;
+				width: 800px;
+				background-color: white;
+			} 
+		</style> 
+	</head>
+	<body>
+		<form onreset="resetMessage()" onsubmit="return submitMessage()">
+			<h2> Feedback Form </h2>
+			Name: <br>
+			<input type="text" id="name" placeholder="Enter your name"> <br><br>
+
+			Email: <br>
+			<input type="email" id="email"> <br><br>
+
+			Gender:
+			<input type="radio" name="gender" id="male" value="Male"> Male
+			<input type="radio" name="gender" id="female" value="Female"> Female <br><br>
+
+			How did you get to know about us? :
+			<input type="checkbox" name="source" value="Friends"> Friends
+			<input type="checkbox" name="source" value="Internet"> Internet
+			<input type="checkbox" name="source" value="Newspaper"> Newspaper <br><br>
+
+			Rating:   
+			<select id="rating">
+				<option> Excellent </option>
+				<option> Very Good </option>
+				<option> Good </option>
+				<option> Neutral </option>
+				<option> Bad </option>
+				<option> Very Bad </option>
+			</select> <br><br>
+
+			Comments: Any comments or suggestions are welcome!
+			<textarea rows="2" col="20" id="Comments"></textarea> <br><br>
+			
+			<input type="reset" value="Reset">
+			<input type="submit" value="Submit">
+		</form>
+		<script>
+			function resetMessage(){
+				alert("The form has been reset!");
+			}
+			function submitMessage(){
+				alert("Thank you for the feedback");
+				return false;
+			}
+		</script>
+	</body>
+</html>
